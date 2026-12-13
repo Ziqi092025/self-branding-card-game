@@ -163,26 +163,52 @@ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 -->
-<style>@media(min-width:901px){aside nav{display:grid;grid-template-columns:repeat(3,1fr)}aside nav button{padding:6px 0}}</style></head><body><header><button class="brand" id="home">Who Am I?</button><b>SELF-BRANDING  /  ZIQI LIU</b><div id="tools"><button id="save" hidden>Save portrait ↓</button><button id="sound">Sound · Off</button><button id="info">About</button></div></header>
-<section id="intro"><small>SELF–PORTRAIT  /  AN INTERACTIVE STUDY</small><h1 class="hero">WHO <em>AM I?</em></h1>
-<div class="stage"><button id="mail" aria-label="Open the envelope"><i class="inside">Who am I?</i><i class="sides"></i><i class="bottom"></i><i class="flap"></i><i class="seal">?</i></button></div>
+<style>@media(min-width:901px){aside nav{display:grid;grid-template-columns:repeat(3,1fr)}aside nav button{padding:6px 0}}</style><style>
+body{background:#efefed;color:#202020}body:before{opacity:.035}
+header,footer{border-color:#19191935}header b{letter-spacing:.09em}
+h1.hero,#intro .hero,header .brand,h2,.intro h1,#mail .inside,#env text:first-of-type{font-family:"IBM Plex Mono",monospace;letter-spacing:-.025em;font-style:normal;font-weight:400}
+#intro .hero{font-size:clamp(52px,min(8vw,11vh),118px);line-height:1.15;letter-spacing:-.045em}
+header .brand{font-size:18px}h2,.intro h1{font-size:clamp(28px,3vw,43px);line-height:1.18}
+#intro small,article small,.intro small,aside small{color:#636363;font-size:11px;letter-spacing:.11em;text-transform:uppercase}
+#intro small{margin-bottom:10px}#intro p,.intro p,#help,article p{color:#525252}
+#intro p{font-size:14px}.stage{--w:min(38vw,53vh,545px);margin:6vh 0 6vh}
+#mail,#mail:hover{box-shadow:0 2px 1px #cacac9,3px 7px 8px #2222,10px 24px 30px #23232324}
+.flap{filter:drop-shadow(0 3px 3px #1112)}#mail .flap:before{background:linear-gradient(170deg,#fff,#fafafa 50%,#eee)}
+.scrap,.paper,#sample,#print{box-shadow:0 1px 2px #1112,4px 10px 17px #16161616}.scrap{width:30%}
+#env{filter:drop-shadow(2px 7px 7px #1112)}.card{box-shadow:0 1px 1px #1112,1px 4px 7px #2221}
+.card[aria-pressed=true]{outline:3px solid #ffbcd5}.chips [aria-pressed=true],nav [aria-pressed=true]{background:#ffcbde;color:#151515;border-color:#ffcbde}
+nav button,.actions button,.acts button,.chips button{border-color:#20202060}
+#swatches{border:0;gap:8px}#swatches span{border:1px solid #0001}
+.qline{display:flex;gap:.1em;color:#f4a9c6;font:23px/1 "IBM Plex Mono";letter-spacing:0}
+.qline i{display:inline-flex;align-items:center;justify-content:center;border:.065em solid;border-radius:.13em;width:.8em;height:1.04em;font-style:normal}
+.bar .qline{font-size:16px;color:#ffbcd5}
+.motif{position:absolute;inset:0;pointer-events:none}.motif .qline{position:absolute;opacity:.81;font-size:clamp(18px,1.9vw,32px)}
+.q0{top:12%;left:12%}.q1{top:calc(12% + 1.28em);left:15%}.q2{bottom:9%;right:24%}.q3{bottom:calc(9% + 1.28em);right:25%}.q4{top:17%;right:8%}
+#sample,#print,.paper{background:#fff}.paper{transform:rotate(-1deg)}
+#pair canvas{box-shadow:2px 4px 16px #2221}.intro h1{max-width:9em}
+#intro .cta,.cta{font-size:14px;padding:14px 26px}
+@media(max-width:900px){.stage{--w:min(53vw,42vh);margin:10vh 0}.intro h1{max-width:75%}.q4{display:none}.q0{left:6%;top:5%}.q1{left:8%;top:calc(5% + 1.3em)}.q2{bottom:4%;right:5%}.q3{bottom:calc(4% + 1.3em);right:7%}}
+@media(max-width:660px){.stage{--w:min(65vw,44vh);margin:13vh 0 12vh}.scrap{width:31%}#intro{padding:56px 0 64px}#intro .hero{font-size:14vw}#intro small{font-size:10px}.motif .qline{font-size:15px}.q0{top:3%}.q1{top:calc(3% + 1.25em)}.q2{bottom:2%}.q3{bottom:calc(2% + 1.25em)}#intro p{font-size:12px;max-width:78%}header .brand{font-size:15px}.intro h1{font-size:23px}.intro p{font-size:12px}.bar .qline{font-size:11px}.acts{margin:12px auto}.intro small{display:none}#words h2{font-size:26px}.cta{padding:12px 18px}.finish .cta{font-size:13px}}
+</style></head><body><header><button class="brand" id="home">Who am I?</button><b>SELF-BRANDING  /  ZIQI LIU</b><div id="tools"><button id="save" hidden>Save portrait ↓</button><button id="sound">Sound · Off</button><button id="info">About</button></div></header>
+<section id="intro"><div class="motif" aria-hidden="true"></div><small>AN INTERACTIVE SELF-PORTRAIT</small><h1 class="hero">Who am I?</h1>
+<div class="stage"><button id="mail" aria-label="Open the envelope"><i class="inside">Who am I?</i><i class="sides"></i><i class="bottom"></i><i class="flap"></i></button></div>
 <button class="cta" id="open">Open the envelope ↗</button><p id="invitation">Make a self-portrait. Then see how a friend sees you.</p></section>
-<main hidden><section class="intro"><small>01 — Portrait collage</small><h1>A self-portrait</h1><p>Open the envelope for a random face, or drag a feature onto the paper to make your own.</p>
-<button id="env" aria-label="Draw a random face"><svg viewBox="0 0 260 214">
+<main hidden><section class="intro"><small>Self-portrait</small><h1>Piece by piece</h1><p>Move the fragments into place, or leave them apart. Open the envelope to shuffle.</p>
+<button id="env" aria-label="Shuffle the fragments"><svg viewBox="0 0 260 214">
 <path d="M0 78L122 3Q130 -3 138 3L260 78V214H0Z" fill="#eaeaea"/>
 <g id="letter"><rect x="27" y="27" width="206" height="147" fill="#ffffff" stroke="#eaeaea"/><text x="130" y="51" text-anchor="middle" font-family="monospace" font-size="11" letter-spacing="3">WHO AM I ?</text><image id="peek" x="69" y="56" width="122" height="36"/></g>
 <path d="M0 78L155 162L0 214M260 78L105 162L260 214" fill="#eaeaea"/><path d="M0 214L120 132Q130 125 140 132L260 214" fill="#ffffff" stroke="#eaeaea"/>
-<rect x="111" y="117" width="38" height="38" rx="6" fill="#ffcbde" stroke="#ce8ea8" transform="rotate(8 130 136)"/><text x="130" y="148" text-anchor="middle" font-family="Georgia" font-size="34">?</text><text x="130" y="190" text-anchor="middle" font-size="14">Shuffle</text></svg></button></section>
-<section><div class="paper"><div class="bar">PORTRAIT <span>+ + +</span></div><canvas id="face" width="1200" height="1320" aria-label="Portrait canvas. Drag a feature to reposition it."></canvas><div class="caption"><span>№</span><input id="title" aria-label="Portrait title" placeholder="Name your portrait" maxlength="16"><span>∗</span></div></div>
+<text x="130" y="190" text-anchor="middle" font-size="14">Shuffle</text></svg></button></section>
+<section><div class="paper"><div class="bar">COLLAGE <span class="qline" aria-hidden="true"></span></div><canvas id="face" width="1200" height="1320" aria-label="Portrait canvas. Drag a feature to reposition it."></canvas><div class="caption"><input id="title" aria-label="Portrait title" placeholder="Name your portrait" maxlength="16"></div></div>
 <div class="acts"><button id="undo">↶ Undo</button><button id="erase">Remove eyes</button><button id="clear">Clear</button></div></section>
-<aside><small>02 — Feature cards</small><nav></nav><div class="deck"></div><div id="help" role="status">Tap a card to swap a feature or drag it onto the paper. <br>Drag any feature to adjust its position.</div><button class="cta" id="go">Choose three words →</button></aside></main>
-<section id="words" hidden><canvas id="sample" width="800" height="960"></canvas><article><small>02 / Three words</small><h2 id="question">How do I want to be remembered?</h2><p>Pick one word from each group to change the tones, lines and layout.</p><div id="choices"></div><div class="finish"><button class="back" id="revise">Back to collage</button><button class="cta" id="make" disabled>Create my portrait ↗</button></div></article></section>
-<section id="result" hidden><canvas id="print" width="1200" height="1440"></canvas><article><small>03 / Visual identity</small><h2 id="identity"></h2><p id="summary"></p><div id="swatches"></div>
-<div class="actions"><button id="poster">Save poster</button><button id="badge">Save ID card</button><button id="colors">Save palette</button><button id="play">▷ Watch film · 15s</button></div>
+<aside><small>Feature cards</small><nav></nav><div class="deck"></div><div id="help" role="status">Tap a card to swap a feature or drag it onto the paper. <br>Drag any feature to adjust its position.</div><button class="cta" id="go">Choose three words →</button></aside></main>
+<section id="words" hidden><canvas id="sample" width="800" height="960"></canvas><article><small>Personal identity</small><h2 id="question">In three words</h2><p>Choose a word from each group and watch the composition change.</p><div id="choices"></div><div class="finish"><button class="back" id="revise">Back to collage</button><button class="cta" id="make" disabled>Create my portrait ↗</button></div></article></section>
+<section id="result" hidden><canvas id="print" width="1200" height="1440"></canvas><article><small>Visual identity</small><h2 id="identity"></h2><p id="summary"></p><div id="swatches"></div>
+<div class="actions"><button id="poster">Save poster</button><button id="badge">Save ID card</button><button id="colors">Save palette</button><button id="play">▷ Watch film</button></div>
 <button class="cta" id="invite">Invite a friend ↗</button><p><button class="back" id="retag">Change words</button><button class="back" id="edit">Edit portrait</button></p></article></section>
-<section id="compare" hidden><div id="pair"><div><canvas width="800" height="960"></canvas><p>How I see myself</p></div><div><canvas width="800" height="960"></canvas><p>How my friend sees me</p></div></div><article><small>04 / Paired portraits</small><h2>Two perspectives</h2><p id="dif"></p><p id="prompt"></p><div class="actions"><button id="both">Save both portraits</button><button id="again">Try again</button><button id="mine">View the first portrait</button></div></article></section>
-<footer><span>Ziqi Liu / Self-Branding</span><span>PORTRAIT STUDY № 01</span></footer>
-<dialog id="about"><button class="close" aria-label="Close">×</button><small>About / Ziqi Liu</small><h2>Who Am I?</h2><p>For my undergraduate project, Self-Branding, I drew a face in pieces and put the cards in an envelope. Here you can open it and put the pieces together.</p><p>Would a friend choose the same words you chose for yourself? Once you’ve made both portraits, tell each other a story behind one of your choices.</p><p>Your words shape the design. They do not measure personality. Your choices stay in your browser unless you share them. Save your work before closing or refreshing the page.</p></dialog>
+<section id="compare" hidden><div id="pair"><div><canvas width="800" height="960"></canvas><p>How I see myself</p></div><div><canvas width="800" height="960"></canvas><p>How my friend sees me</p></div></div><article><small>Paired portraits</small><h2>Two perspectives</h2><p id="dif"></p><p id="prompt"></p><div class="actions"><button id="both">Save both portraits</button><button id="again">Try again</button><button id="mine">View the first portrait</button></div></article></section>
+<footer><span>Ziqi Liu / Self-Branding</span><span>PORTRAIT STUDY</span></footer>
+<dialog id="about"><button class="close" aria-label="Close">×</button><small>About / Ziqi Liu</small><h2>Who am I?</h2><p>For my undergraduate project, Self-Branding, I drew a face in pieces and put the cards in an envelope. Here you can open it and put the pieces together.</p><p>Would a friend choose the same words you chose for yourself? Once you’ve made both portraits, tell each other a story behind one of your choices.</p><p>Your words shape the design. They do not measure personality. Your choices stay in your browser unless you share them. Save your work before closing or refreshing the page.</p></dialog>
 <dialog id="share"><button class="close" aria-label="Close">×</button><h2>A second look</h2><p>Pass your device to a friend or send them an invitation. Both portraits appear together once your friend finishes.</p><p>The link includes your collage and three words, but omits your name. It is unencrypted. Share it only with someone you trust and ask them to send you the paired poster.</p><div class="actions"><button id="hand">Pass the device</button><button id="copy">Copy invite link</button></div><p id="notice"></p><input id="link" readonly hidden></dialog>
 <dialog id="cinema"><button class="close" aria-label="Close">×</button><canvas id="movie" width="720" height="864"></canvas><p id="status"></p><button id="repeat" class="line">Replay</button> <a id="download" class="line" hidden>Save film</a></dialog>
 <script>
@@ -196,7 +222,12 @@ const atlas=[
 [ [154,366,53,24],[255,365,57,26],[362,368,55,23],[469,365,56,27],[152,432,54,25],[255,435,56,25],[363,439,53,23],[470,433,55,25],[150,505,55,26],[260,503,51,25],[151,649,54,24],[468,643,56,26] ],
 [[905,45,146,118],[1324,36,142,100],[1436,168,137,110],[467,866,139,120],[650,1028,122,99],[528,697,139,112]]];
 const pos=[[200,150,232],[200,184,168],[200,216,161],[200,263,54],[200,310,88],[200,314,215]];
-let state=[0,1,0,0,0,0].map((id,k)=>({id,x:pos[k][0],y:pos[k][1]})),active=2,historyList=[],drag=null;
+const layouts=[
+ [null,[268,88],[121,147],[308,234],[125,292],null],
+ [null,[120,265],[288,128],[94,130],[272,326],null],
+ [null,[145,85],[279,266],[212,178],[91,330],null]];
+function fragments(i){return layouts[i].map((p,k)=>p?{id:i?Math.floor(Math.random()*atlas[k].length):[0,2,1,1,5,0][k],x:p[0],y:p[1]}:null)}
+let state=fragments(0),active=2,historyList=[],drag=null;
 function paint(c,k,id,x,y,w,max=1000){
  let a=atlas[k][id], [sheet,u,v,sw,sh]=a.length===5?a:[0,...a];
  if(!sheet){u+=430;v+=135}else if(sheet===1){u+=1250;v+=300}
@@ -219,7 +250,7 @@ function remember(){historyList.push(JSON.stringify(state));if(historyList.lengt
 function tab(k){
  active=k;document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',k===i));
  $('.deck').replaceChildren();atlas[k].forEach((a,id)=>{
- const b=document.createElement('button');b.className='card';b.style.setProperty('--a',[-2,1,2,0,-1,2][id%6]+'deg');b.setAttribute('aria-label',names[k]+(id+1));b.innerHTML='<small>'+String(id+1).padStart(2,'0')+'</small><canvas width="240" height="240"></canvas>';paint(b.lastChild.getContext('2d'),k,id,120,129,185,174);
+ const b=document.createElement('button');b.className='card';b.style.setProperty('--a',[-2,1,2,0,-1,2][id%6]+'deg');b.setAttribute('aria-label',names[k]+' '+String.fromCharCode(65+id));b.innerHTML='<canvas width="240" height="240"></canvas>';paint(b.lastChild.getContext('2d'),k,id,120,129,185,174);
  b.onpointerdown=e=>start(e,k,id);b.onclick=e=>{if(!e.detail)place(k,id)};$('.deck').append(b)
  });draw()
 }
@@ -250,11 +281,11 @@ window.onpointercancel=e=>{if(drag?.p===e.pointerId){drag.g?.remove();state=JSON
 $('#undo').onclick=()=>{state=JSON.parse(historyList.pop());draw()};
 $('#clear').onclick=()=>{remember();state.fill(null);tab(0)};
 $('#erase').onclick=()=>{remember();state[active]=null;draw()};
-$('#env').onclick=()=>{remember();state=atlas.map((a,k)=>({id:Math.floor(Math.random()*a.length),x:200,y:pos[k][1]}));draw();$('#env').classList.add('pop');setTimeout(()=>$('#env').classList.remove('pop'),460)};
+$('#env').onclick=()=>{remember();state=fragments(1+Math.floor(Math.random()*2));draw();$('#env').classList.add('pop');setTimeout(()=>$('#env').classList.remove('pop'),460)};
 $('#save').onclick=()=>{
  let out=document.createElement('canvas');out.width=out.height=1200;let c=out.getContext('2d');c.fillStyle="white";c.fillRect(0,0,1200,1200);c.drawImage(face,60,0,1080,1188);let title=$('#title').value.trim();
- if(title){c.fillStyle='#292527';c.font='40px "IBM Plex Serif"';c.textAlign='center';c.fillText(title,600,1160,1080)}
- let a=document.createElement('a');a.download=(title||'A self-portrait')+'.png';a.href=out.toDataURL();a.click()
+ if(title){c.fillStyle='#292527';c.font='40px "IBM Plex Mono"';c.textAlign='center';c.fillText(title,600,1160,1080)}
+ let a=document.createElement('a');a.download=(title||'Piece by piece')+'.png';a.href=out.toDataURL();a.click()
 };
 Promise.all([...sources.map(i=>i.decode()),...['Sans','Serif','Mono'].map(f=>document.fonts.load('16px "IBM Plex '+f+'"'))]).then(()=>{
  let p=document.createElement('canvas');p.width=244;p.height=72;paint(p.getContext('2d'),2,1,122,36,202);$('#peek').setAttribute('href',p.toDataURL());
@@ -263,7 +294,7 @@ Promise.all([...sources.map(i=>i.decode()),...['Sans','Serif','Mono'].map(f=>doc
 const intro=$('#intro'),studio=$('main'),words=$('#words'),result=$('#result'),compare=$('#compare'),title=$('#title'),motion=matchMedia('(prefers-reduced-motion:reduce)');
 let other=null,picks=[-1,-1,-1],opening=false,ac=null,sounds=false;
 const label=['Temperament','Values','Visual style'],groups=[['Gentle','Calm','Vibrant','Lucid','Free'],['Honesty','Curiosity','Connection','Courage','Order'],['Minimal','Vintage','Avant-garde','Spacious','Romantic']];
-const hues=[['#ffcbde','#222222','#ffffff'],['#ffcbde','#424242','#ffffff'],['#ffcbde','#000000','#fff0f6'],['#ffcbde','#141414','#f4f4f4'],['#ffcbde','#303030','#fff7fa']];
+const hues=[['#ffcbde','#222222','#ffffff'],['#ffcbde','#424242','#ffffff'],['#ffcbde','#000000','#fdfdfd'],['#ffcbde','#141414','#f4f4f4'],['#ffcbde','#303030','#f8f8f8']];
 const color=t=>hues[t[0]<0?0:t[0]],tags=t=>t.map((i,k)=>groups[k][i]||'…'),name=()=>title.value.trim()||(other?'Through a friend’s eyes':'Untitled');
 function tone(freq=430){
  if(!sounds||!ac)return;let o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.frequency.value=freq;g.gain.setValueAtTime(.045,t);g.gain.exponentialRampToValueAtTime(.0001,t+.25);o.connect(g).connect(ac.destination);o.start();o.stop(t+.26)
@@ -279,9 +310,12 @@ function enter(){
 }
 $('#mail').onclick=$('#open').onclick=enter;
 intro.onpointermove=e=>{if(motion.matches||e.pointerType!=='mouse')return;$('#mail').style.setProperty('--ry',((e.clientX/innerWidth-.5)*16)+'deg');$('#mail').style.setProperty('--rx',((.5-e.clientY/innerHeight)*12)+'deg')};
+function row(n){return '<i aria-hidden="true">?</i>'.repeat(n)}
+$('.motif').innerHTML=[4,1,3,2,4].map((n,i)=>'<div class="qline q'+i+'">'+row(n)+'</div>').join('');
+$('.bar .qline').innerHTML=row(3);
 function scatter(){
- [[-57,0,-14,-13,-42,2,0],[-39,72,12,-16,85,4,7],[118,-9,15,86,-44,0,3],[128,70,-13,87,79,1,2]].forEach(([x,y,a,m,n,k,id],i)=>{
- let s=document.createElement('div');s.className='scrap';s.style.cssText='--x:'+x+'%;--y:'+y+'%;--mx:'+m+'%;--my:'+n+'%;--a:'+a+'deg;--d:-'+i+'s;--exit:'+(x<0?-45:45)+'vw';s.innerHTML='<span>0'+(i+1)+'</span><canvas width="320" height="320"></canvas>';paint(s.lastChild.getContext('2d'),k,id,160,174,253,230);$('.stage').prepend(s)
+ [[-57,0,-14,-13,-42,2,0],[-39,72,12,-16,85,4,7],[118,-9,15,86,-44,3,2],[128,70,-13,87,79,1,2]].forEach(([x,y,a,m,n,k,id],i)=>{
+ let s=document.createElement('div');s.className='scrap';s.style.cssText='--x:'+x+'%;--y:'+y+'%;--mx:'+m+'%;--my:'+n+'%;--a:'+a+'deg;--d:-'+i+'s;--exit:'+(x<0?-45:45)+'vw';s.innerHTML='<canvas width="320" height="320"></canvas>';paint(s.lastChild.getContext('2d'),k,id,160,174,253,230);$('.stage').prepend(s)
  })
 }
 function portrait(c,st,x,y,w){
@@ -291,39 +325,40 @@ function portrait(c,st,x,y,w){
 function text(c,s,x,y,size,font='Georgia',align='left',width=950){
  c.font=size+'px "IBM Plex '+(font==='monospace'?'Mono':font==='sans'?'Sans':'Serif')+'"';c.textAlign=align;c.fillText(s,x,y,width)
 }
+function marks(c,x,y,num,size,angle=0){
+ c.save();c.translate(x,y);c.rotate(angle);c.strokeStyle='#ffc4da';c.fillStyle='#ffc4da';c.lineWidth=size*.074;
+ for(let i=0;i<num;i++){c.beginPath();c.roundRect(0,0,size*.78,size,size*.14);c.stroke();text(c,'?',size*.39,size*.81,size*.94,'monospace','center');c.translate(size*.92,0)}
+ c.restore()
+}
 function art(canvas,st,t,n,kind='poster'){
  let c=canvas.getContext('2d'),[a,b,d]=color(t),v=Math.max(t[2],0),z=Math.max(t[1],0),list=tags(t);
  c.save();c.scale(canvas.width/1000,canvas.width/1000);c.fillStyle=d;c.fillRect(0,0,1000,1400);
  if(kind==='colors'){
  for(let i=0;i<3;i++){c.fillStyle=[a,b,d][i];c.fillRect(0,i*235,1000,235);c.fillStyle=i===1?d:b;text(c,[a,b,d][i].toUpperCase(),45,i*235+139,62,'monospace');text(c,list[i],946,i*235+132,38,'serif','right')}
  }else if(kind==='card'){
- c.fillStyle=a;c.fillRect(0,0,395,600);portrait(c,st,5,74,385);c.fillStyle=b;text(c,'WHO AM I?   /   01',445,82,24,'monospace');text(c,n,445,242,72,'serif','left',520);text(c,list.join(' · '),445,335,31,'sans','left',508);c.fillRect(445,445,504,2);text(c,'PERSONAL IDENTITY',445,513,22,'monospace')
+ marks(c,47,48,4,31);portrait(c,st,5,74,385);c.fillStyle=b;text(c,'Who am I?',445,82,24,'monospace');text(c,n,445,242,62,'monospace','left',520);text(c,list.join(' · '),445,335,31,'sans','left',508);c.fillRect(445,445,504,2);text(c,'PERSONAL IDENTITY',445,513,22,'monospace')
  }else{
- c.fillStyle=a;
- if(v===0)c.fillRect(0,0,1000,680);
- if(v===1){c.beginPath();c.roundRect(80,55,840,1010,[430,430,10,10]);c.fill()}
- if(v===2){c.save();c.translate(500,560);c.rotate(-.39);c.fillRect(-780,-200,1560,400);c.restore()}
- if(v===3)c.fillRect(75,45,160,1110);
- if(v===4){for(let j=0;j<6;j++){c.save();c.translate(500,570);c.rotate(j*Math.PI/3);c.beginPath();c.ellipse(200,0,238,180,0,0,7);c.fill();c.restore()}}
- c.strokeStyle=b;c.lineWidth=[1.6,1.2,4,2,2.6][Math.max(0,t[0])];c.globalAlpha=.58;c.save();c.translate(500,558);
- for(let i=0;i<[1,5,2,1,9][z];i++){c.beginPath();if(z===3){c.moveTo(0,-397);c.lineTo(380,242);c.lineTo(-380,242);c.closePath()}else if(z===4){c.moveTo(-404,84*i-336);c.lineTo(404,84*i-336)}else{c.ellipse(z===2?i*170-85:0,0,z===2?278:399-i*10,z===1?326+i*15:385,z===1?i*.48:0,0,Math.PI*2)}c.stroke()}c.restore();c.globalAlpha=1;
- c.fillStyle=d;c.beginPath();c.ellipse(500,557,302,355,0,0,7);c.fill();
- portrait(c,st,168,201,664);c.fillStyle=b;
- text(c,'SELF-PORTRAIT     /     '+st.map(p=>p?String(p.id+1).padStart(2,'0'):'00').join('·'),48,60,19,'monospace');text(c,'WHO AM I?',950,64,33,'Georgia','right');
- text(c,n,500,1057,94,'serif','center',880);c.fillRect(52,1098,896,2);text(c,list.join('  /  '),500,1160,32,'sans','center')
+ let w=[729,656,782,578,704][v],x=[132,193,66,277,115][v];
+ let y=127+(782-w)*.46;
+ portrait(c,st,x,y,w);
+ const runs=[[[75,293,4],[780,777,2]],[[67,600,2],[720,208,4],[793,272,1]],[[118,180,3],[786,566,3]],[[684,818,5],[749,868,2]],[[770,317,3],[772,368,3],[770,420,3]]][z];
+ runs.forEach(([l,r,j])=>marks(c,l,r,j,41,v===2?-.19:0));
+ c.fillStyle=b;text(c,'SELF-PORTRAIT',55,75,22,'monospace');text(c,'Who am I?',943,76,27,'monospace','right');
+ c.fillStyle=a;c.fillRect(56,966,[100,165,72,200,133][z],13);c.fillStyle=b;
+ text(c,n,52,1066,67,'monospace','left',888);c.fillRect(56,1103,888,1);text(c,list.join('   /   '),55,1160,32,'sans','left',890)
  }c.restore()
 }
 function png(canvas,s){let a=document.createElement('a');a.download=s+'.png';a.href=canvas.toDataURL();a.click()}
 function options(){
  $('#choices').replaceChildren();groups.forEach((g,k)=>{
- let h=document.createElement('h3');h.textContent='0'+(k+1)+' '+label[k];let box=document.createElement('div');box.className='chips';
+ let h=document.createElement('h3');h.textContent=label[k];let box=document.createElement('div');box.className='chips';
  g.forEach((s,i)=>{let b=document.createElement('button');b.textContent=s;b.setAttribute('aria-pressed',picks[k]===i);b.onclick=()=>{picks[k]=i;options();$('#choices').querySelectorAll('.chips')[k].children[i].focus({preventScroll:true})};box.append(b)});$('#choices').append(h,box)
  });art($('#sample'),state,picks,name());$('#make').disabled=picks.includes(-1)
 }
 $('#go').onclick=()=>{if(!state.some(Boolean)){ $('#help').textContent='Place a card first or open the envelope to shuffle.';return}options();show(words)};
 $('#revise').onclick=$('#edit').onclick=()=>show(studio);$('#retag').onclick=()=>{options();show(words)};
 function reveal(){
- art($('#print'),state,picks,name());$('#identity').textContent=name();$('#summary').textContent=tags(picks).join('  ·  ')+' — '+['A circle','Intersecting orbits','Two linked rings','A triangle','Parallel lines'][picks[1]]+(picks[1]===0||picks[1]===3?' represents ':' represent ')+tags(picks)[1].toLowerCase() + '.';
+ art($('#print'),state,picks,name());$('#identity').textContent=name();$('#summary').textContent=tags(picks).join('  /  ');
  $('#swatches').replaceChildren();color(picks).forEach((h,i)=>{let el=document.createElement('span');el.style.background=h;el.style.color=color(picks)[i===1?2:1];el.textContent=h.toUpperCase();$('#swatches').append(el)});show(result)
 }
 $('#make').onclick=()=>{if(!other)return reveal();
@@ -338,12 +373,12 @@ for(let [id,kind,h] of [['badge','card',900],['colors','colors',1056]])$('#'+id)
 $('#both').onclick=()=>{let c=document.createElement('canvas');c.width=1640;c.height=1060;let g=c.getContext('2d');g.fillStyle='#ffffff';g.fillRect(0,0,1640,1060);g.fillStyle='#171717';$$('#pair canvas').forEach((el,i)=>{g.drawImage(el,i*820+10,10);text(g,i?'How my friend sees me':'How I see myself',410+i*820,1025,30,'serif','center')});png(c,'Two perspectives')};
 $('#invite').onclick=()=>{$('#notice').textContent='';$('#link').hidden=true;$('#share').showModal()};
 function friend(o){
- other=o;state=pos.map(()=>null);picks=[-1,-1,-1];historyList=[];title.value='';title.placeholder='Name this portrait';$('#question').textContent='How do you see your friend?';$('#make').textContent='Reveal both portraits ↗';
+ other=o;state=pos.map(()=>null);picks=[-1,-1,-1];historyList=[];title.value='';title.placeholder='Name this portrait';$('#question').textContent='A friend in three words';$('#make').textContent='Reveal both portraits ↗';
  $('#invitation').textContent='A friend has invited you to make their portrait.';$('.intro h1').textContent='How I see you';$('.intro p').textContent='Make a portrait of your friend. Both portraits will appear when you finish.';tab(0);show(intro)
 }
 $('#hand').onclick=()=>{$('#share').close();friend({st:state,t:picks,n:name()})};
 $('#again').onclick=()=>friend(other);
-$('#mine').onclick=()=>{state=other.st;picks=other.t;title.value=other.n;other=null;historyList=[];$('#question').textContent='How do I want to be remembered?';$('#make').textContent='Create my portrait ↗';$('#invitation').textContent='Make a self-portrait. Then see how a friend sees you.';$('.intro h1').textContent='A self-portrait';$('.intro p').textContent='Open the envelope for a random face, or drag a feature onto the paper.';title.placeholder='Name your portrait';tab(2);reveal()};
+$('#mine').onclick=()=>{state=other.st;picks=other.t;title.value=other.n;other=null;historyList=[];$('#question').textContent='In three words';$('#make').textContent='Create my portrait ↗';$('#invitation').textContent='Make a self-portrait. Then see how a friend sees you.';$('.intro h1').textContent='Piece by piece';$('.intro p').textContent='Move the fragments into place, or leave them apart. Open the envelope to shuffle.';title.placeholder='Name your portrait';tab(2);reveal()};
 $('#copy').onclick=async()=>{
  let url=location.href.split('#')[0]+'#pair='+btoa(JSON.stringify([state.map(p=>p?[p.id,Math.round(p.x),Math.round(p.y)]:null),picks]));
  try{await navigator.clipboard.writeText(url);$('#notice').textContent='Invitation copied.'}catch{$('#link').hidden=false;$('#link').value=url;$('#link').select();$('#notice').textContent='Copy the link below.'}
@@ -359,15 +394,14 @@ function stopFilm(){run++;cancelAnimationFrame(filmID);if(rec?.state==='recordin
 $('#cinema').onclose=stopFilm;
 function film(){
  stopFilm();let token=run,m=$('#movie'),g=m.getContext('2d'),a=$('#download'),status=$('#status'),[bg,ink,paper]=color(picks),words=tags(picks),frames=[];
- a.hidden=true;$('#repeat').disabled=true;status.textContent='Playing · 15 seconds';if(!$('#cinema').open)$('#cinema').showModal();
+ a.hidden=true;$('#repeat').disabled=true;status.textContent='Playing';if(!$('#cinema').open)$('#cinema').showModal();
  const smooth=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
  function frame(t){
- g.save();g.scale(.72,.72);g.fillStyle=bg;g.fillRect(0,0,1000,1200);g.fillStyle=ink;
- text(g,'WHO AM I?  /  SELF-PORTRAIT',55,73,25,'monospace');text(g,String(Math.floor(t)).padStart(2,'0')+'   /   15',944,73,24,'monospace','right');
- g.save();g.translate(500,600);g.rotate(.17*t);g.strokeStyle=ink;g.lineWidth=2;for(let i=0;i<6;i++){g.rotate(.42);g.beginPath();g.ellipse(0,0,316+36*Math.sin(t),483,0,0,7);g.stroke()}g.restore();
- g.fillStyle=paper;g.beginPath();g.arc(500,600,330+60*smooth(t/3),0,7);g.fill();
- if(t<3){g.save();g.translate(500,600);g.globalAlpha=1-smooth((t-1.6)/1.3);g.scale(1+t*.09,1+t*.09);g.fillStyle=ink;text(g,'Who',0,-10,168,'Georgia','center');text(g,'Am I?',0,145,157,'Georgia','center');g.restore()}
- state.forEach((p,k)=>{if(!p)return;let s=smooth((t-2.2-k*.65)/1.95);if(!s)return;g.save();g.globalAlpha=s;g.translate(500+(p.x-200)*1.84+(1-s)*(k%2?660:-660),600+(p.y-220)*1.84+(1-s)*(k*180-390));g.rotate((1-s)*(k%2?.63:-.7));g.shadowColor='#42111b45';g.shadowBlur=40*(1-s);g.fillStyle='rgba(255,255,255,'+(1-s)+')';g.fillRect(-220,-220,440,440);g.shadowBlur=0;g.globalCompositeOperation='multiply';paint(g,k,p.id,0,0,1.84*pos[k][2]);g.restore()});
+ g.save();g.scale(.72,.72);g.fillStyle=paper;g.fillRect(0,0,1000,1200);g.fillStyle=ink;
+ text(g,'SELF-PORTRAIT',55,73,25,'monospace');
+ marks(g,734,102+Math.sin(t*.6)*27,4,43);marks(g,827,156+Math.sin(t*.6)*27,2,43);marks(g,64,856-33*Math.sin(t*.6),3,43);
+ if(t<3){g.save();g.translate(500,600);g.globalAlpha=1-smooth((t-1.6)/1.3);g.scale(1+t*.09,1+t*.09);g.fillStyle=ink;text(g,'Who am I?',0,30,112,'monospace','center');g.restore()}
+ state.forEach((p,k)=>{if(!p)return;let s=smooth((t-2.2-k*.65)/1.95);if(!s)return;g.save();g.globalAlpha=s;g.translate(500+(p.x-200)*1.84+(1-s)*(k%2?660:-660),600+(p.y-220)*1.84+(1-s)*(k*180-390));g.rotate((1-s)*(k%2?.63:-.7));g.shadowColor='#22222225';g.shadowBlur=40*(1-s);g.fillStyle='rgba(255,255,255,'+(1-s)+')';g.fillRect(-220,-220,440,440);g.shadowBlur=0;g.globalCompositeOperation='multiply';paint(g,k,p.id,0,0,1.84*pos[k][2]);g.restore()});
  for(let i=0;i<3;i++){let s=smooth((t-6.7-i*1.19)/.85);g.fillStyle=ink;g.globalAlpha=s;text(g,words[i],202+i*300,1110+(1-s)*86,43,'sans','center',268)}
  g.globalAlpha=1;if(t>10.7){let s=smooth((t-10.7)/1.82);g.translate(500,600+(1-s)*1350);g.rotate((1-s)*-.2);g.drawImage($('#print'),-500,-600,1000,1200)}
  g.restore()
@@ -377,7 +411,7 @@ function film(){
  let mime=['video/mp4;codecs=avc1.42E01F','video/webm;codecs=vp9','video/webm;codecs=vp8','video/mp4','video/webm'].find(x=>MediaRecorder.isTypeSupported(x));
  if(mime){let stream=m.captureStream(30),r=rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:4500000});
  r.ondataavailable=e=>{if(e.data.size)frames.push(e.data)};
- r.onstop=()=>{stream.getTracks().forEach(t=>t.stop());if(token!==run||!frames.length)return;let blob=new Blob(frames,{type:r.mimeType||mime});a.href=downloadURL=URL.createObjectURL(blob);a.download='Who-Am-I.'+(mime.includes('mp4')?'mp4':'webm');a.hidden=false;status.textContent='Portrait film · 15 seconds'};r.start()}
+ r.onstop=()=>{stream.getTracks().forEach(t=>t.stop());if(token!==run||!frames.length)return;let blob=new Blob(frames,{type:r.mimeType||mime});a.href=downloadURL=URL.createObjectURL(blob);a.download='Who-Am-I.'+(mime.includes('mp4')?'mp4':'webm');a.hidden=false;status.textContent='Portrait film'};r.start()}
  }catch{rec=null}
  let start=performance.now();function tick(now){let t=Math.min(15,(now-start)/1000);frame(t);if(t<15)filmID=requestAnimationFrame(tick);else{status.textContent='End of film · Playback only in this browser';$('#repeat').disabled=false;if(rec?.state==='recording')rec.stop()}}
  filmID=requestAnimationFrame(tick)
