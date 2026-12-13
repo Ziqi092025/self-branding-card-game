@@ -280,14 +280,14 @@ footer a:hover,footer #info:hover{text-decoration:underline;text-underline-offse
 <script>
 const strings={
 home:['Home','首页','Главная'],
-lead:['Arrange the cards to create your own portrait. Choose three words that describe you, then generate your poster and short film.','自由拼贴卡片，创作你的自画像。选择三个描述自己的词，生成专属海报和短片。','Составьте свой портрет из карточек. Выберите три слова, которые вас описывают, и создайте плакат и короткий фильм.'],
+lead:['Arrange the cards to create your own portrait. Optionally choose up to three words that describe you, then generate your poster and short film.','自由拼贴卡片，创作你的自画像。可选填最多三个描述自己的词，生成专属海报和短片。','Составьте свой портрет из карточек. При желании выберите до трёх слов, которые вас описывают, и создайте плакат и короткий фильм.'],
 hero:['Who am I?','我是谁？','Кто я?'],
 open:['Open the envelope','拆开信封','Открыть конверт'],
 create:['Self-portrait','自画像','Автопортрет'],
 help:['Tap a card or drag it onto the paper.','轻点卡片，或把它拖到纸上。','Нажмите на карточку или перетащите её на лист.'],
 undo:['Undo','撤销','Отменить'],erase:['Remove','移除','Убрать'],clear:['Clear','清空','Очистить'],
 continue:['Continue →','继续 →','Далее →'],
-question:['In three words','用三个词形容自己','В трёх словах'],
+question:['Describe yourself (optional)','形容自己（选填）','Опишите себя (необязательно)'],
 explain:['Choose one word from each group.','每组选择一个词。','Выберите по одному слову из каждой группы.'],
 name:['Title (optional)','作品名（选填）','Название (по желанию)'],untitled:['Untitled','无题','Без названия'],
 back:['Back','返回','Назад'],make:['Create poster','生成海报','Создать плакат'],
@@ -395,7 +395,7 @@ Promise.all([...sources.map(i=>i.decode()),...['Sans','Serif','Mono'].map(f=>doc
 const intro=$('#intro'),studio=$('main'),words=$('#words'),result=$('#result'),title=$('#title'),motion=matchMedia('(prefers-reduced-motion:reduce)');
 let picks=[-1,-1,-1],customWords=['','',''],opening=false;
 const hues=[['#ffcbde','#222222','#ffffff'],['#ffcbde','#424242','#ffffff'],['#ffcbde','#000000','#fdfdfd'],['#ffcbde','#141414','#f4f4f4'],['#ffcbde','#303030','#f8f8f8']];
-const color=t=>hues[t[0]<0?0:t[0]],tags=t=>t.map((i,k)=>customWords[k].trim()||groups[k][i]||'…'),name=()=>title.value.trim()||tr('untitled');
+const color=t=>hues[t[0]<0?0:t[0]],tags=t=>t.map((i,k)=>customWords[k].trim()||groups[k][i]||'').filter(Boolean),name=()=>title.value.trim()||tr('untitled');
 $('#info').onclick=()=>$('#about').showModal();document.querySelectorAll('.close').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 function show(el){for(let view of [intro,studio,words,result])view.hidden=view!==el;scrollTo(0,0)}
 let openTimer;
@@ -438,8 +438,8 @@ function png(canvas,s){let a=document.createElement('a');a.download=s+'.png';a.h
 function options(){
  $('#choices').replaceChildren();groups.forEach((g,k)=>{
  let h=document.createElement('h3');h.textContent=label[k];let box=document.createElement('div');box.className='chips';
- g.forEach((s,i)=>{let b=document.createElement('button');b.textContent=s;b.setAttribute('aria-pressed',picks[k]===i&&!customWords[k]);b.onclick=()=>{customWords[k]='';picks[k]=i;options();$('#choices').querySelectorAll('.chips')[k].children[i].focus({preventScroll:true})};box.append(b)});const input=document.createElement('input');input.type='text';input.maxLength=40;input.value=customWords[k];input.placeholder=['Write your own word','输入自己的词','Напишите своё слово'][lang];input.setAttribute('aria-label',label[k]+' — '+input.placeholder);input.style.cssText='display:block;width:100%;max-width:260px;margin:9px 0 0;padding:8px 12px;border:1px solid #17171755;border-radius:20px;background:transparent;font:inherit;font-size:13px';input.oninput=()=>{customWords[k]=input.value;picks[k]=-1;box.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'));art($('#sample'),state,picks,name());$('#make').disabled=picks.some((p,j)=>p<0&&!customWords[j].trim())};$('#choices').append(h,box,input)
- });art($('#sample'),state,picks,name());$('#make').disabled=picks.some((p,j)=>p<0&&!customWords[j].trim())
+ g.forEach((s,i)=>{let b=document.createElement('button');b.textContent=s;b.setAttribute('aria-pressed',picks[k]===i&&!customWords[k]);b.onclick=()=>{customWords[k]='';picks[k]=i;options();$('#choices').querySelectorAll('.chips')[k].children[i].focus({preventScroll:true})};box.append(b)});const input=document.createElement('input');input.type='text';input.maxLength=40;input.value=customWords[k];input.placeholder=['Write your own word','输入自己的词','Напишите своё слово'][lang];input.setAttribute('aria-label',label[k]+' — '+input.placeholder);input.style.cssText='display:block;width:100%;max-width:260px;margin:9px 0 0;padding:8px 12px;border:1px solid #17171755;border-radius:20px;background:transparent;font:inherit;font-size:13px';input.oninput=()=>{customWords[k]=input.value;picks[k]=-1;box.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'));art($('#sample'),state,picks,name());$('#make').disabled=false};$('#choices').append(h,box,input)
+ });art($('#sample'),state,picks,name());$('#make').disabled=false
 }
 $('#go').onclick=()=>{if(state.some(Boolean)){options();show(words)}};
 title.oninput=()=>art($('#sample'),state,picks,name());
@@ -464,7 +464,7 @@ function film(){
  marks(g,734,102+Math.sin(t*.6)*27,4,43);marks(g,827,156+Math.sin(t*.6)*27,2,43);marks(g,64,856-33*Math.sin(t*.6),3,43);
  if(t<3){g.save();g.translate(500,600);g.globalAlpha=1-smooth((t-1.6)/1.3);g.scale(1+t*.09,1+t*.09);g.fillStyle=ink;text(g,tr('hero'),0,30,112,'monospace','center');g.restore()}
  state.forEach((p,k)=>{if(!p)return;let s=smooth((t-2.2-k*.65)/1.95);if(!s)return;g.save();g.globalAlpha=s;g.translate(500+(p.x-200)*1.84+(1-s)*(k%2?660:-660),600+(p.y-220)*1.84+(1-s)*(k*180-390));g.rotate((1-s)*(k%2?.63:-.7));g.shadowColor='#22222225';g.shadowBlur=40*(1-s);g.fillStyle='rgba(255,255,255,'+(1-s)+')';g.fillRect(-220,-220,440,440);g.shadowBlur=0;g.globalCompositeOperation='multiply';paint(g,k,p.id,0,0,1.84*pos[k][2]);g.restore()});
- for(let i=0;i<3;i++){let s=smooth((t-6.7-i*1.19)/.85);g.fillStyle=ink;g.globalAlpha=s;text(g,words[i],202+i*300,1110+(1-s)*86,43,'sans','center',268)}
+ for(let i=0;i<words.length;i++){let s=smooth((t-6.7-i*1.19)/.85);g.fillStyle=ink;g.globalAlpha=s;text(g,words[i],202+i*300,1110+(1-s)*86,43,'sans','center',268)}
  g.globalAlpha=1;if(t>10.7){let s=smooth((t-10.7)/1.82);g.translate(500,600+(1-s)*1350);g.rotate((1-s)*-.2);g.drawImage($('#print'),-500,-600,1000,1200)}
  g.restore()
  }
