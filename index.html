@@ -240,9 +240,31 @@ aside nav [aria-pressed=true]{background:none;color:black;box-shadow:inset 0 -3p
  .toolsrow{margin-top:12px}#go{padding:10px 18px}#turn button{padding:4px 9px}
  #title{font-size:16px}#words,#result{gap:16px}#result .actions button{font-size:13px;padding:8px 11px}
 }
+</style><style>
+#intro #lead{font:400 16px/1.65 "IBM Plex Sans",sans-serif;letter-spacing:0;color:#505050;max-width:49ch;width:87%;text-wrap:balance;margin:18px auto 0}
+:lang(zh) #intro #lead{max-width:23em}
+#intro .stage{margin:5.2vh 0 6.4vh;--w:min(37vw,48vh,500px)}
+#home{display:flex;gap:9px;align-items:center;font:14px "IBM Plex Sans",sans-serif}
+body:has(#intro:not([hidden])) #home span:first-child{display:none}
+footer{justify-content:space-between;font:12px/1.5 "IBM Plex Sans",sans-serif;color:#585858;letter-spacing:0}
+footer .credit{display:flex;gap:19px;align-items:center}
+footer a,footer #info{color:inherit;font:inherit;text-decoration:none}
+footer a:hover,footer #info:hover{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:900px){#intro .stage{--w:min(58vw,43vh);margin:7vh 0 8vh}}
+@media(max-width:660px){
+ #intro #lead{font-size:14px;line-height:1.55;width:84%;max-width:40ch;margin-top:16px}
+ #intro .stage{--w:min(70vw,45vh);margin:7vh 0 8vh}
+ footer{height:66px;font-size:11px}footer .credit{flex-direction:column;align-items:flex-start;gap:2px}
+ #intro,main,#words,#result{min-height:calc(100svh - 120px)}
+ #home{font-size:13px}
+}
+</style><style>
+#intro .hero{word-spacing:-.16em;white-space:nowrap}
+.hero .punct{margin-left:-.068em}
+.hero:lang(zh) .punct{margin-left:-.1em;margin-right:-.25em}
 </style></head><body>
-<header><button id="home">Ziqi Liu</button><div id="tools"><button lang="zh-CN" data-lang="zh">中文</button><i></i><button lang="en" data-lang="en">EN</button><i></i><button lang="ru" data-lang="ru">RU</button></div></header>
-<section id="intro"><h1 class="hero" data-t="hero"></h1>
+<header><button id="home"><span aria-hidden="true">← </span><span data-t="home"></span></button><div id="tools"><button lang="en" data-lang="en">EN</button><i></i><button lang="ru" data-lang="ru">RU</button><i></i><button lang="zh-CN" data-lang="zh">中文</button></div></header>
+<section id="intro"><h1 class="hero" data-t="hero"></h1><p id="lead" data-t="lead"></p>
 <div class="stage"><button id="mail" aria-label="Open"><i class="inside"></i><i class="sides"></i><i class="bottom"></i><i class="flap"></i></button></div>
 <button id="open" data-t="open"></button></section>
 <main hidden><section><div class="paper"><canvas id="face" width="1200" height="1320"></canvas></div>
@@ -252,11 +274,13 @@ aside nav [aria-pressed=true]{background:none;color:black;box-shadow:inset 0 -3p
 <section id="result" hidden><canvas id="print" width="1200" height="1440"></canvas><article><h2 id="identity"></h2><p id="summary"></p><div id="swatches"></div>
 <div class="actions"><button id="save" data-t="save"></button><button id="poster" data-t="poster"></button><button id="badge" data-t="badge"></button><button id="colors" data-t="colors"></button><button id="play" data-t="play"></button></div>
 <p><button class="back" id="retag" data-t="retag"></button><button class="back" id="edit" data-t="edit"></button></p></article></section>
-<footer><button id="info" data-t="about"></button></footer>
+<footer><div class="credit"><span>Created by Ziqi Liu</span><a href="mailto:ziqi092024@gmail.com">ziqi092024@gmail.com</a></div><button id="info" data-t="about"></button></footer>
 <dialog id="about"><button class="close">×</button><h2 data-t="hero"></h2><p data-t="note"></p><p data-t="privacy"></p></dialog>
 <dialog id="cinema"><button class="close">×</button><canvas id="movie" width="720" height="864"></canvas><p id="status"></p><button id="repeat" class="line" data-t="repeat"></button> <a id="download" class="line" hidden data-t="download"></a></dialog>
 <script>
 const strings={
+home:['Home','首页','Главная'],
+lead:['Arrange hand-drawn features on a blank page. Choose three words to turn your self-portrait into a poster and a short film.','在白纸上拼出一幅手绘自画像。选三个词，把它变成一张海报和一部短片。','Соберите автопортрет из нарисованных от руки черт лица. Выберите три слова, чтобы превратить его в плакат и короткий фильм.'],
 hero:['Who am I?','我是谁？','Кто я?'],
 open:['Open the envelope','拆开信封','Открыть конверт'],
 create:['Self-portrait','自画像','Автопортрет'],
@@ -283,10 +307,13 @@ function language(i){
  lang=i;let code=['en','zh','ru'][i];document.documentElement.lang=code==='zh'?'zh-CN':code;document.title=tr('hero')+' · Ziqi Liu';
  names=tr('parts');label=tr('topics');groups=tr('sets');
  document.querySelectorAll('[data-t]').forEach(el=>el.textContent=tr(el.dataset.t));
+ const heading=document.querySelector('#intro .hero'), punct=document.createElement('span');
+ punct.className='punct';punct.textContent=heading.textContent.slice(-1);
+ heading.replaceChildren(heading.textContent.slice(0,-1),punct);
  document.querySelectorAll('[data-lang]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.lang===code));
  document.querySelectorAll('.close').forEach(el=>el.setAttribute('aria-label',tr('close')));
  for(let id of ['prev','next','title','mail','face'])$('#'+id).setAttribute('aria-label',tr(({title:'name',mail:'open',face:'create'})[id]||id));
- title.placeholder=tr('name');$('#home').textContent=lang===1?'刘子琪':'Ziqi Liu';
+ title.placeholder=tr('name');
  $('nav').replaceChildren();names.forEach((s,k)=>{let b=document.createElement('button');b.textContent=s;b.onclick=()=>tab(k);$('nav').append(b)});
  tab(active,offset);if(!words.hidden)options();if(!result.hidden)reveal()
 }
@@ -371,10 +398,11 @@ const hues=[['#ffcbde','#222222','#ffffff'],['#ffcbde','#424242','#ffffff'],['#f
 const color=t=>hues[t[0]<0?0:t[0]],tags=t=>t.map((i,k)=>groups[k][i]||'…'),name=()=>title.value.trim()||tr('untitled');
 $('#info').onclick=()=>$('#about').showModal();document.querySelectorAll('.close').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 function show(el){for(let view of [intro,studio,words,result])view.hidden=view!==el;scrollTo(0,0)}
-$('#home').onclick=()=>{if(!opening)show(intro)};
+let openTimer;
+$('#home').onclick=()=>{clearTimeout(openTimer);opening=false;intro.classList.remove('open');show(intro)};
 function enter(){
  if(opening)return;opening=true;intro.classList.add('open');;
- setTimeout(()=>{show(studio);intro.classList.remove('open');opening=false},motion.matches?0:1880)
+ openTimer=setTimeout(()=>{show(studio);intro.classList.remove('open');opening=false},motion.matches?0:1880)
 }
 $('#mail').onclick=$('#open').onclick=enter;
 intro.onpointermove=e=>{if(motion.matches||e.pointerType!=='mouse')return;$('#mail').style.setProperty('--ry',((e.clientX/innerWidth-.5)*16)+'deg');$('#mail').style.setProperty('--rx',((.5-e.clientY/innerHeight)*12)+'deg')};
