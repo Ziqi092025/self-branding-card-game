@@ -271,8 +271,8 @@ footer a:hover,footer #info:hover{text-decoration:underline;text-underline-offse
 <div class="acts"><button id="undo" data-t="undo"></button><button id="erase" data-t="erase"></button><button id="clear" data-t="clear"></button></div></section>
 <aside><h2 data-t="create"></h2><div id="help" data-t="help"></div><nav></nav><div class="deck"></div><div class="toolsrow"><div id="turn"><button id="prev">←</button><button id="next">→</button></div><button class="cta" id="go" data-t="continue"></button></div></aside></main>
 <section id="words" hidden><canvas id="sample" width="800" height="960"></canvas><article><h2 data-t="question"></h2><p data-t="explain"></p><input id="title" maxlength="16"><div id="choices"></div><div class="finish"><button class="back" id="revise" data-t="back"></button><button class="cta" id="make" disabled data-t="make"></button></div></article></section>
-<section id="result" hidden><canvas id="print" width="1200" height="1440"></canvas><article><h2 id="identity"></h2><p id="summary"></p><div id="swatches"></div>
-<div class="actions"><button id="save" data-t="save"></button><button id="poster" data-t="poster"></button><button id="badge" data-t="badge"></button><button id="colors" data-t="colors"></button><button id="play" data-t="play"></button></div>
+<section id="result" hidden><canvas id="print" width="1200" height="1440"></canvas><article><h2 id="identity"></h2><p id="summary"></p><div id="swatches" hidden style="display:none"></div>
+<div class="actions"><button id="save" data-t="save"></button><button id="poster" data-t="poster"></button><button id="badge" data-t="badge"></button><button id="play" data-t="play"></button></div>
 <p><button class="back" id="retag" data-t="retag"></button><button class="back" id="edit" data-t="edit"></button></p></article></section>
 <footer><div class="credit"><span>Created by Ziqi Liu</span><a href="mailto:ziqi092024@gmail.com">ziqi092024@gmail.com</a></div><button id="info" data-t="about"></button></footer>
 <dialog id="about"><button class="close">×</button><h2 data-t="hero"></h2><p data-t="note"></p><p data-t="privacy"></p></dialog>
@@ -452,7 +452,7 @@ function reveal(){
 }
 $('#make').onclick=reveal;
 $('#poster').onclick=()=>png($('#print'),name()+'-'+tr('poster'));
-for(let [id,kind,h] of [['badge','card',900],['colors','colors',1056]])$('#'+id).onclick=()=>{let c=document.createElement('canvas');c.width=1500;c.height=h;art(c,state,picks,name(),kind);png(c,name()+'-'+tr(id))};
+for(let [id,kind,h] of [['badge','card',900]])$('#'+id).onclick=()=>{let c=document.createElement('canvas');c.width=1500;c.height=h;art(c,state,picks,name(),kind);png(c,name()+'-'+tr(id))};
 let filmID,rec,downloadURL,run=0;
 function stopFilm(){run++;cancelAnimationFrame(filmID);if(rec?.state==='recording')rec.stop();rec=null;if(downloadURL)URL.revokeObjectURL(downloadURL);downloadURL=null}
 $('#cinema').onclose=stopFilm;
@@ -481,4 +481,4 @@ function film(){
  filmID=requestAnimationFrame(tick)
 }
 $('#play').onclick=$('#repeat').onclick=film;
-</script><script src="participation.js"></script></body></html>
+</script><script src="participation.js?v=2"></script></body></html>
