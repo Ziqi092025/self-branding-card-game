@@ -271,7 +271,7 @@ footer a:hover,footer #info:hover{text-decoration:underline;text-underline-offse
 <div class="acts"><button id="undo" data-t="undo"></button><button id="erase" data-t="erase"></button><button id="clear" data-t="clear"></button></div></section>
 <aside><h2 data-t="create"></h2><div id="help" data-t="help"></div><nav></nav><div class="deck"></div><div class="toolsrow"><div id="turn"><button id="prev">←</button><button id="next">→</button></div><button class="cta" id="go" data-t="continue"></button></div></aside></main>
 <section id="words" hidden><canvas id="sample" width="800" height="960"></canvas><article><h2 data-t="question"></h2><p data-t="explain"></p><input id="title" maxlength="16"><div id="choices"></div><div class="finish"><button class="back" id="revise" data-t="back"></button><button class="cta" id="make" disabled data-t="make"></button></div></article></section>
-<section id="result" hidden><canvas id="print" width="1200" height="1440"></canvas><article><h2 id="identity"></h2><p id="summary"></p><div id="swatches" hidden style="display:none"></div>
+<section id="result" hidden><canvas id="print" width="1200" height="1440"></canvas><article><h2 id="identity"></h2><p id="summary"></p>
 <div class="actions"><button id="save" data-t="save"></button><button id="poster" data-t="poster"></button><button id="badge" data-t="badge"></button><button id="play" data-t="play"></button></div>
 <p><button class="back" id="retag" data-t="retag"></button><button class="back" id="edit" data-t="edit"></button></p></article></section>
 <footer><div class="credit"><span>Created by Ziqi Liu</span><a href="mailto:ziqi092024@gmail.com">ziqi092024@gmail.com</a></div><button id="info" data-t="about"></button></footer>
@@ -291,10 +291,10 @@ question:['In three words','用三个词形容自己','В трёх словах'
 explain:['Choose one word from each group.','每组选择一个词。','Выберите по одному слову из каждой группы.'],
 name:['Title (optional)','作品名（选填）','Название (по желанию)'],untitled:['Untitled','无题','Без названия'],
 back:['Back','返回','Назад'],make:['Create poster','生成海报','Создать плакат'],
-save:['Save portrait','保存肖像','Сохранить портрет'],poster:['Save poster','保存海报','Сохранить плакат'],badge:['Save card','保存名片','Сохранить карточку'],colors:['Save palette','保存色卡','Сохранить палитру'],play:['Watch film','观看短片','Смотреть фильм'],
+save:['Save portrait','保存肖像','Сохранить портрет'],poster:['Save poster','保存海报','Сохранить плакат'],badge:['Save card','保存名片','Сохранить карточку'],play:['Watch film','观看短片','Смотреть фильм'],
 retag:['Edit words','修改选词','Изменить слова'],edit:['Edit portrait','修改肖像','Изменить портрет'],
 about:['About the project','关于作品','О проекте'],note:['Each card in the envelope shows a different hand-drawn feature. Arrange the cards to create your own self-portrait.','信封里每张卡片上都画着不同的面部特征。自由组合这些卡片，拼出你的自画像。','На каждой карточке в конверте от руки нарисована одна черта лица. Разложите карточки так, чтобы получился ваш автопортрет.'],
-privacy:['Your work stays in this tab. Save it before closing or refreshing.','作品只保留在当前页面，请在关闭或刷新前保存。','Работа хранится только в этой вкладке. Сохраните её перед закрытием или обновлением страницы.'],
+privacy:['Your work stays in this tab unless you choose to share it. Save it before closing or refreshing.','除非你主动分享，作品仅保留在当前页面。请在关闭或刷新前保存。','Работа хранится в этой вкладке, если вы не решите поделиться ею. Сохраните её перед закрытием или обновлением страницы.'],
 repeat:['Replay','重播','Ещё раз'],download:['Save film','保存短片','Сохранить фильм'],playing:['Playing','播放中','Воспроизведение'],film:['Portrait film','肖像短片','Фильм-портрет'],end:['End of film','播放结束','Конец фильма'],
 prev:['Previous cards','上一组卡片','Предыдущие карточки'],next:['More cards','下一组卡片','Следующие карточки'],close:['Close','关闭','Закрыть'],personal:['Personal identity','个人形象','Личная идентичность'],
 parts:[['Head','Brows','Eyes','Nose','Lips','Chin'],['轮廓','眉毛','眼睛','鼻子','嘴唇','下巴'],['Контур','Брови','Глаза','Нос','Губы','Подбородок']],
@@ -421,9 +421,7 @@ function marks(c,x,y,num,size,angle=0){
 function art(canvas,st,t,n,kind='poster'){
  let c=canvas.getContext('2d'),[a,b,d]=color(t),v=Math.max(t[2],0),z=Math.max(t[1],0),list=tags(t);
  c.save();c.scale(canvas.width/1000,canvas.width/1000);c.fillStyle=d;c.fillRect(0,0,1000,1400);
- if(kind==='colors'){
- for(let i=0;i<3;i++){c.fillStyle=[a,b,d][i];c.fillRect(0,i*235,1000,235);c.fillStyle=i===1?d:b;text(c,[a,b,d][i].toUpperCase(),45,i*235+139,62,'monospace');text(c,list[i],946,i*235+132,38,'serif','right')}
- }else if(kind==='card'){
+ if(kind==='card'){
  marks(c,47,48,4,31);portrait(c,st,5,74,385);c.fillStyle=b;text(c,tr('hero'),445,82,24,'monospace');text(c,n,445,242,62,'monospace','left',520);text(c,list.join(' · '),445,335,31,'sans','left',508);c.fillRect(445,445,504,2);text(c,tr('personal'),445,513,22,'monospace')
  }else{
  let w=[729,656,782,578,704][v],x=[132,193,66,277,115][v];
@@ -448,7 +446,7 @@ title.oninput=()=>art($('#sample'),state,picks,name());
 $('#revise').onclick=$('#edit').onclick=()=>show(studio);$('#retag').onclick=()=>{options();show(words)};
 function reveal(){
  art($('#print'),state,picks,name());$('#identity').textContent=name();$('#summary').textContent=tags(picks).join('  /  ');
- $('#swatches').replaceChildren();color(picks).forEach((h,i)=>{let el=document.createElement('span');el.style.background=h;el.style.color=color(picks)[i===1?2:1];el.textContent=h.toUpperCase();$('#swatches').append(el)});show(result)
+ show(result)
 }
 $('#make').onclick=reveal;
 $('#poster').onclick=()=>png($('#print'),name()+'-'+tr('poster'));
@@ -481,4 +479,4 @@ function film(){
  filmID=requestAnimationFrame(tick)
 }
 $('#play').onclick=$('#repeat').onclick=film;
-</script><script src="participation.js?v=3"></script></body></html>
+</script><script src="participation.js?v=4"></script></body></html>
