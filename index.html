@@ -393,9 +393,9 @@ Promise.all([...sources.map(i=>i.decode()),...['Sans','Serif','Mono'].map(f=>doc
  language(0);document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>language(['en','zh','ru'].indexOf(b.dataset.lang)))
 })
 const intro=$('#intro'),studio=$('main'),words=$('#words'),result=$('#result'),title=$('#title'),motion=matchMedia('(prefers-reduced-motion:reduce)');
-let picks=[-1,-1,-1],opening=false;
+let picks=[-1,-1,-1],customWords=['','',''],opening=false;
 const hues=[['#ffcbde','#222222','#ffffff'],['#ffcbde','#424242','#ffffff'],['#ffcbde','#000000','#fdfdfd'],['#ffcbde','#141414','#f4f4f4'],['#ffcbde','#303030','#f8f8f8']];
-const color=t=>hues[t[0]<0?0:t[0]],tags=t=>t.map((i,k)=>groups[k][i]||'…'),name=()=>title.value.trim()||tr('untitled');
+const color=t=>hues[t[0]<0?0:t[0]],tags=t=>t.map((i,k)=>customWords[k].trim()||groups[k][i]||'…'),name=()=>title.value.trim()||tr('untitled');
 $('#info').onclick=()=>$('#about').showModal();document.querySelectorAll('.close').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 function show(el){for(let view of [intro,studio,words,result])view.hidden=view!==el;scrollTo(0,0)}
 let openTimer;
@@ -438,8 +438,8 @@ function png(canvas,s){let a=document.createElement('a');a.download=s+'.png';a.h
 function options(){
  $('#choices').replaceChildren();groups.forEach((g,k)=>{
  let h=document.createElement('h3');h.textContent=label[k];let box=document.createElement('div');box.className='chips';
- g.forEach((s,i)=>{let b=document.createElement('button');b.textContent=s;b.setAttribute('aria-pressed',picks[k]===i);b.onclick=()=>{picks[k]=i;options();$('#choices').querySelectorAll('.chips')[k].children[i].focus({preventScroll:true})};box.append(b)});$('#choices').append(h,box)
- });art($('#sample'),state,picks,name());$('#make').disabled=picks.includes(-1)
+ g.forEach((s,i)=>{let b=document.createElement('button');b.textContent=s;b.setAttribute('aria-pressed',picks[k]===i&&!customWords[k]);b.onclick=()=>{customWords[k]='';picks[k]=i;options();$('#choices').querySelectorAll('.chips')[k].children[i].focus({preventScroll:true})};box.append(b)});const input=document.createElement('input');input.type='text';input.maxLength=40;input.value=customWords[k];input.placeholder=['Write your own word','输入自己的词','Напишите своё слово'][lang];input.setAttribute('aria-label',label[k]+' — '+input.placeholder);input.style.cssText='display:block;width:100%;max-width:260px;margin:9px 0 0;padding:8px 12px;border:1px solid #17171755;border-radius:20px;background:transparent;font:inherit;font-size:13px';input.oninput=()=>{customWords[k]=input.value;picks[k]=-1;box.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'));art($('#sample'),state,picks,name());$('#make').disabled=picks.some((p,j)=>p<0&&!customWords[j].trim())};$('#choices').append(h,box,input)
+ });art($('#sample'),state,picks,name());$('#make').disabled=picks.some((p,j)=>p<0&&!customWords[j].trim())
 }
 $('#go').onclick=()=>{if(state.some(Boolean)){options();show(words)}};
 title.oninput=()=>art($('#sample'),state,picks,name());
@@ -479,4 +479,4 @@ function film(){
  filmID=requestAnimationFrame(tick)
 }
 $('#play').onclick=$('#repeat').onclick=film;
-</script><script src="participation.js?v=5"></script></body></html>
+</script><script src="participation.js?v=6"></script></body></html>
