@@ -262,7 +262,7 @@ footer a:hover,footer #info:hover{text-decoration:underline;text-underline-offse
 #intro .hero{word-spacing:-.16em;white-space:nowrap}
 .hero .punct{margin-left:-.068em}
 .hero:lang(zh) .punct{margin-left:-.1em;margin-right:-.25em}
-</style></head><body>
+</style><style>.envelope-end{margin-top:24px}.envelope-end small{display:block;margin-top:6px;font-size:11px;text-transform:none;letter-spacing:0}#intro.returning .flap{transform:translateZ(-2px) rotateX(179deg);filter:none;transition:none}#intro.returning #mail .inside{transform:translate3d(0,-78%,2px);transition:none}#intro.closing #mail .inside{transition:transform .85s ease-in-out}#intro.closing .flap{transition:transform .8s .85s ease-in-out}#mail .inside.return-art{padding:0;background-position:center;background-size:contain;background-repeat:no-repeat}#intro.closing #open,#intro.returning #open{pointer-events:none}@media(prefers-reduced-motion:reduce){#intro.closing .flap,#intro.closing #mail .inside{transition:none}}</style></head><body>
 <header><button id="home"><span aria-hidden="true">← </span><span data-t="home"></span></button><div id="tools"><button lang="en" data-lang="en">EN</button><i></i><button lang="ru" data-lang="ru">RU</button><i></i><button lang="zh-CN" data-lang="zh">中文</button></div></header>
 <section id="intro"><h1 class="hero" data-t="hero"></h1><p id="lead" data-t="lead"></p>
 <div class="stage"><button id="mail" aria-label="Open"><i class="inside"></i><i class="sides"></i><i class="bottom"></i><i class="flap"></i></button></div>
@@ -273,7 +273,7 @@ footer a:hover,footer #info:hover{text-decoration:underline;text-underline-offse
 <section id="words" hidden><canvas id="sample" width="800" height="960"></canvas><article><h2 data-t="question"></h2><p data-t="explain"></p><input id="title" maxlength="16"><div id="choices"></div><div class="finish"><button class="back" id="revise" data-t="back"></button><button class="cta" id="make" disabled data-t="make"></button></div></article></section>
 <section id="result" hidden><canvas id="print" width="1200" height="1440"></canvas><article><h2 id="identity"></h2><p id="summary"></p>
 <div class="actions"><button id="save" data-t="save"></button><button id="poster" data-t="poster"></button><button id="badge" data-t="badge"></button><button id="play" data-t="play"></button></div>
-<p><button class="back" id="retag" data-t="retag"></button><button class="back" id="edit" data-t="edit"></button></p></article></section>
+<p><button class="back" id="retag" data-t="retag"></button><button class="back" id="edit" data-t="edit"></button></p><p class="envelope-end"><button class="back" id="closeEnvelope" data-t="closeEnvelope"></button><small data-t="saveReminder"></small></p></article></section>
 <footer><div class="credit"><span>Created by Ziqi Liu</span><a href="mailto:ziqi092024@gmail.com">ziqi092024@gmail.com</a></div><button id="info" data-t="about"></button></footer>
 <dialog id="about"><button class="close">×</button><h2 data-t="hero"></h2><p data-t="note"></p><p data-t="privacy"></p></dialog>
 <dialog id="cinema"><button class="close">×</button><canvas id="movie" width="720" height="864"></canvas><p id="status"></p><button id="repeat" class="line" data-t="repeat"></button> <a id="download" class="line" hidden data-t="download"></a></dialog>
@@ -283,12 +283,14 @@ home:['Home','首页','Главная'],
 lead:['Arrange the cards to create your own portrait. Optionally choose up to three words that describe you, then generate your poster and short film.','自由拼贴卡片，创作你的自画像。可选填最多三个描述自己的词，生成专属海报和短片。','Составьте свой портрет из карточек. При желании выберите до трёх слов, которые вас описывают, и создайте плакат и короткий фильм.'],
 hero:['Who am I?','我是谁？','Кто я?'],
 open:['Open the envelope','拆开信封','Открыть конверт'],
+closeEnvelope:['Close the envelope','合上信封','Закрыть конверт'],
+saveReminder:['Save your artwork before closing.','合上信封前记得保存作品。','Сохраните работу перед закрытием конверта.'],
 create:['Self-portrait','自画像','Автопортрет'],
 help:['Tap a card or drag it onto the paper.','轻点卡片，或把它拖到纸上。','Нажмите на карточку или перетащите её на лист.'],
 undo:['Undo','撤销','Отменить'],erase:['Remove','移除','Убрать'],clear:['Clear','清空','Очистить'],
 continue:['Continue →','继续 →','Далее →'],
 question:['Describe yourself (optional)','形容自己（选填）','Опишите себя (необязательно)'],
-explain:['Choose one word from each group.','每组选择一个词。','Выберите по одному слову из каждой группы.'],
+explain:['Choose a word from any group, or skip this step.','可以任选词语，也可以跳过。','Выберите слово из любой группы или пропустите этот шаг.'],
 name:['Title (optional)','作品名（选填）','Название (по желанию)'],untitled:['Untitled','无题','Без названия'],
 back:['Back','返回','Назад'],make:['Create poster','生成海报','Создать плакат'],
 save:['Save portrait','保存肖像','Сохранить портрет'],poster:['Save poster','保存海报','Сохранить плакат'],badge:['Save card','保存名片','Сохранить карточку'],play:['Watch film','观看短片','Смотреть фильм'],
@@ -399,12 +401,13 @@ const color=t=>hues[t[0]<0?0:t[0]],tags=t=>t.map((i,k)=>customWords[k].trim()||g
 $('#info').onclick=()=>$('#about').showModal();document.querySelectorAll('.close').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 function show(el){for(let view of [intro,studio,words,result])view.hidden=view!==el;scrollTo(0,0)}
 let openTimer;
-$('#home').onclick=()=>{clearTimeout(openTimer);opening=false;intro.classList.remove('open');show(intro)};
+$('#home').onclick=()=>{clearTimeout(openTimer);opening=false;intro.classList.remove('open','returning','closing');$('#mail .inside').classList.remove('return-art');$('#mail .inside').style.backgroundImage='';show(intro)};
 function enter(){
  if(opening)return;opening=true;intro.classList.add('open');;
  openTimer=setTimeout(()=>{show(studio);intro.classList.remove('open');opening=false},motion.matches?0:1880)
 }
 $('#mail').onclick=$('#open').onclick=enter;
+$('#closeEnvelope').onclick=()=>{if(opening)return;opening=true;const inside=$('#mail .inside');inside.classList.add('return-art');inside.style.backgroundImage='url('+$('#print').toDataURL('image/png')+')';intro.classList.add('returning');show(intro);if(motion.matches){intro.classList.remove('returning');inside.classList.remove('return-art');inside.style.backgroundImage='';opening=false;return}requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!opening)return;intro.classList.add('closing');intro.classList.remove('returning');openTimer=setTimeout(()=>{intro.classList.remove('closing');inside.classList.remove('return-art');inside.style.backgroundImage='';opening=false;$('#open').focus({preventScroll:true})},1750)}))};
 intro.onpointermove=e=>{if(motion.matches||e.pointerType!=='mouse')return;$('#mail').style.setProperty('--ry',((e.clientX/innerWidth-.5)*16)+'deg');$('#mail').style.setProperty('--rx',((.5-e.clientY/innerHeight)*12)+'deg')};
 function portrait(c,st,x,y,w){
  c.save();c.translate(x,y);c.scale(w/400,w/400);c.beginPath();c.rect(0,0,400,440);c.clip();c.globalCompositeOperation='multiply';
